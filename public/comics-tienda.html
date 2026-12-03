@@ -254,6 +254,23 @@ input, select {
     transform: rotate(-5deg);
 }
 
+.cover strong.small {
+    font-size: 32px;
+}
+
+.estado {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-weight: 700;
+    padding: 40px 10px;
+    border: 3px dashed black;
+    background: white;
+}
+
+.estado a {
+    color: var(--azul);
+}
+
 .tag {
     position: absolute;
     top: 12px;
@@ -500,259 +517,12 @@ footer strong {
 
         <select id="category" onchange="filterComics()">
             <option value="todos">Todas las categorías</option>
-            <option>Superhéroes</option>
-            <option>Manga</option>
-            <option>Fantasía</option>
-            <option>Ciencia ficción</option>
         </select>
 
     </div>
 
     <div class="grid" id="comicGrid">
-
-        <!-- PRODUCTO 1 -->
-
-        <article class="card"
-        data-name="el guardián nocturno"
-        data-category="Superhéroes">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#151b3c,#5367b8,#f3a23a)">
-
-                <span class="tag">MÁS VENDIDO</span>
-                <strong>EL GUARDIÁN<br>NOCTURNO</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>El Guardián Nocturno #1</h3>
-                <p class="muted">Superhéroes · Edición especial</p>
-
-                <div class="card-bottom">
-                    <span class="price">$189 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('El Guardián Nocturno #1',189)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCTO 2 -->
-
-        <article class="card"
-        data-name="samurai del mañana"
-        data-category="Manga">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#a51f35,#f28a48,#f7d56b)">
-
-                <span class="tag">NOVEDAD</span>
-                <strong>SAMURÁI<br>DEL MAÑANA</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>Samurái del Mañana Vol. 1</h3>
-                <p class="muted">Manga · Acción</p>
-
-                <div class="card-bottom">
-                    <span class="price">$159 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('Samurái del Mañana Vol. 1',159)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCTO 3 -->
-
-        <article class="card"
-        data-name="reino de ceniza"
-        data-category="Fantasía">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#172e27,#3e956e,#d7bc69)">
-
-                <strong>REINO<br>DE CENIZA</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>Reino de Ceniza</h3>
-                <p class="muted">Fantasía · Aventura</p>
-
-                <div class="card-bottom">
-                    <span class="price">$210 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('Reino de Ceniza',210)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCTO 4 -->
-
-        <article class="card"
-        data-name="orbita cero"
-        data-category="Ciencia ficción">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#111b40,#3b64aa,#c24d8b)">
-
-                <span class="tag">RECOMENDADO</span>
-                <strong>ÓRBITA<br>CERO</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>Órbita Cero #1</h3>
-                <p class="muted">Ciencia ficción · Misterio</p>
-
-                <div class="card-bottom">
-                    <span class="price">$175 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('Órbita Cero #1',175)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCTO 5 -->
-
-        <article class="card"
-        data-name="la liga extraordinaria"
-        data-category="Superhéroes">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#54236f,#bb4a8c,#f1ad55)">
-
-                <strong>LA LIGA<br>EXTRAORDINARIA</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>La Liga Extraordinaria</h3>
-                <p class="muted">Superhéroes · Equipo</p>
-
-                <div class="card-bottom">
-                    <span class="price">$199 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('La Liga Extraordinaria',199)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCTO 6 -->
-
-        <article class="card"
-        data-name="neon tokio"
-        data-category="Manga">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#101827,#176b83,#e94f83)">
-
-                <strong>NEÓN<br>TOKIO</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>Neón Tokio Vol. 1</h3>
-                <p class="muted">Manga · Cyberpunk</p>
-
-                <div class="card-bottom">
-                    <span class="price">$149 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('Neón Tokio Vol. 1',149)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCTO 7 -->
-
-        <article class="card"
-        data-name="bosque de los secretos"
-        data-category="Fantasía">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#183b32,#57966a,#d9c18b)">
-
-                <strong>BOSQUE DE<br>SECRETOS</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>El Bosque de los Secretos</h3>
-                <p class="muted">Fantasía · Misterio</p>
-
-                <div class="card-bottom">
-                    <span class="price">$180 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('El Bosque de los Secretos',180)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PRODUCTO 8 -->
-
-        <article class="card"
-        data-name="ultima señal"
-        data-category="Ciencia ficción">
-
-            <div class="cover"
-            style="--cover:linear-gradient(145deg,#29213d,#6d5b9d,#e1a35d)">
-
-                <strong>ÚLTIMA<br>SEÑAL</strong>
-
-            </div>
-
-            <div class="card-body">
-
-                <h3>Última Señal #1</h3>
-                <p class="muted">Ciencia ficción · Suspenso</p>
-
-                <div class="card-bottom">
-                    <span class="price">$169 MXN</span>
-
-                    <button class="add"
-                    onclick="addCart('Última Señal #1',169)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
+        <p class="estado">Cargando cómics...</p>
     </div>
 
 </section>
@@ -790,10 +560,186 @@ footer strong {
 
 <script>
 
+// PORTADAS: paleta de degradados; cada cómic recibe uno fijo según su título
+
+const COVERS = [
+    "linear-gradient(145deg,#151b3c,#5367b8,#f3a23a)",
+    "linear-gradient(145deg,#a51f35,#f28a48,#f7d56b)",
+    "linear-gradient(145deg,#172e27,#3e956e,#d7bc69)",
+    "linear-gradient(145deg,#111b40,#3b64aa,#c24d8b)",
+    "linear-gradient(145deg,#54236f,#bb4a8c,#f1ad55)",
+    "linear-gradient(145deg,#101827,#176b83,#e94f83)",
+    "linear-gradient(145deg,#183b32,#57966a,#d9c18b)",
+    "linear-gradient(145deg,#29213d,#6d5b9d,#e1a35d)"
+];
+
+const CATEGORIAS_BASE = ["Superhéroes", "Manga", "Fantasía", "Ciencia ficción"];
+
+let comics = [];
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+}
+
+function coverFor(text) {
+    let hash = 0;
+    for (const ch of text) {
+        hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+    }
+    return COVERS[hash % COVERS.length];
+}
+
+// Convierte un registro de Turso (content JSONB) en un producto de la tienda
+function toProduct(record) {
+    const c = record.content || {};
+    const titulo = String(c.titulo || "Sin título");
+    const numero = c.numero ? " #" + c.numero : "";
+    const precio = Number(c.precioPortada ?? c.adquisicion?.precioPagado ?? c.precio ?? 0);
+
+    return {
+        id: record.id,
+        titulo: titulo,
+        nombre: titulo + numero,
+        categoria: String(c.categoria || "Otros"),
+        detalle: String(c.genero || c.editorial || ""),
+        etiqueta: c.etiqueta ? String(c.etiqueta) : "",
+        precio: Number.isFinite(precio) ? precio : 0,
+        cover: coverFor(titulo)
+    };
+}
+
+// CARGA DESDE TURSO
+
+async function loadComics() {
+
+    const grid = document.getElementById("comicGrid");
+
+    try {
+        const res = await fetch("/api/comics");
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+            throw new Error(data.error || "Respuesta inválida");
+        }
+
+        comics = (data.datos || []).map(toProduct);
+        fillCategories();
+        renderComics();
+
+    } catch (error) {
+        console.error(error);
+        grid.innerHTML =
+            '<p class="estado">No se pudo cargar el catálogo. ' +
+            'Intenta recargar la página.</p>';
+    }
+}
+
+function fillCategories() {
+
+    const select = document.getElementById("category");
+    const actual = select.value;
+
+    const categorias = [...new Set([
+        ...CATEGORIAS_BASE,
+        ...comics.map(c => c.categoria)
+    ])];
+
+    select.innerHTML =
+        '<option value="todos">Todas las categorías</option>' +
+        categorias.map(c =>
+            '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'
+        ).join("");
+
+    if (categorias.includes(actual)) {
+        select.value = actual;
+    }
+}
+
+function renderComics() {
+
+    const grid = document.getElementById("comicGrid");
+
+    const search = document
+        .getElementById("search")
+        .value.trim().toLowerCase();
+
+    const category = document
+        .getElementById("category")
+        .value;
+
+    if (comics.length === 0) {
+        grid.innerHTML =
+            '<p class="estado">Todavía no hay cómics en el catálogo. ' +
+            '<a href="/comics">Registra el primero</a>.</p>';
+        return;
+    }
+
+    const visibles = comics.filter(c => {
+
+        const matches =
+            !search ||
+            (c.nombre + " " + c.detalle + " " + c.categoria)
+                .toLowerCase().includes(search);
+
+        const categoryMatches =
+            category === "todos" || c.categoria === category;
+
+        return matches && categoryMatches;
+    });
+
+    if (visibles.length === 0) {
+        grid.innerHTML =
+            '<p class="estado">No encontramos cómics con esos filtros.</p>';
+        return;
+    }
+
+    grid.innerHTML = visibles.map(c => {
+
+        const portada = escapeHtml(c.titulo.toUpperCase());
+        const larga = c.titulo.length > 16 ? " small" : "";
+
+        return (
+            '<article class="card">' +
+                '<div class="cover" style="--cover:' + c.cover + '">' +
+                    (c.etiqueta
+                        ? '<span class="tag">' + escapeHtml(c.etiqueta.toUpperCase()) + '</span>'
+                        : '') +
+                    '<strong class="' + larga.trim() + '">' + portada + '</strong>' +
+                '</div>' +
+                '<div class="card-body">' +
+                    '<h3>' + escapeHtml(c.nombre) + '</h3>' +
+                    '<p class="muted">' + escapeHtml(c.categoria) +
+                        (c.detalle ? ' · ' + escapeHtml(c.detalle) : '') + '</p>' +
+                    '<div class="card-bottom">' +
+                        '<span class="price">$' + c.precio.toLocaleString("es-MX") + ' MXN</span>' +
+                        '<button class="add" data-id="' + escapeHtml(c.id) + '">AGREGAR +</button>' +
+                    '</div>' +
+                '</div>' +
+            '</article>'
+        );
+    }).join("");
+}
+
+function filterComics() {
+    renderComics();
+}
+
 // CARRITO DE COMPRAS
 
 let cart = [];
-let count = 0;
+
+document.getElementById("comicGrid").addEventListener("click", event => {
+
+    const button = event.target.closest(".add");
+    if (!button) return;
+
+    const product = comics.find(c => c.id === button.dataset.id);
+    if (product) {
+        addCart(product.nombre, product.precio);
+    }
+});
 
 function addCart(name, price) {
 
@@ -802,9 +748,7 @@ function addCart(name, price) {
         price: price
     });
 
-    count++;
-
-    document.getElementById("count").textContent = count;
+    document.getElementById("count").textContent = cart.length;
 
     toast(name + " se agregó al carrito");
 }
@@ -851,33 +795,7 @@ function toast(message) {
     }, 2300);
 }
 
-// BUSCADOR Y FILTROS
-
-function filterComics() {
-
-    let search = document
-        .getElementById("search")
-        .value.toLowerCase();
-
-    let category = document
-        .getElementById("category")
-        .value;
-
-    document.querySelectorAll(".card").forEach(card => {
-
-        let matches =
-            card.dataset.name.includes(search) ||
-            card.innerText.toLowerCase().includes(search);
-
-        let categoryMatches =
-            category === "todos" ||
-            card.dataset.category === category;
-
-        card.style.display =
-            matches && categoryMatches ? "flex" : "none";
-
-    });
-}
+loadComics();
 
 </script>
 
