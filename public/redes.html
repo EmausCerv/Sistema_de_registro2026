@@ -1,247 +1,951 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Módulo Redes — Sistema de Registro 2026</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/portal.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          <span>🚀 Sistema de Registro</span>
-          <span class="brand-badge" style="background: var(--color-redes);">redes</span>
-        </a>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <nav class="site-nav">
-          <a class="nav-link" href="/">🏠 Inicio</a>
-          <a class="nav-link" href="/diseno">📋 Tablero de Diseños</a>
-          <a class="nav-link" href="/registro">🎓 Registro</a>
-          <a class="nav-link" href="/motos">🏍️ Motos</a>
-          <a class="nav-link" href="/plastiqueria">🧪 Plastiquería</a>
-          <a class="nav-link active" href="/redes">🌐 Redes</a>
-          <a class="nav-link" href="/comics">📚 Cómics</a>
+<title>NETCORE | Telecomunicaciones</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --background: #07111f;
+    --panel: #0d1b2d;
+    --blue: #168cff;
+    --cyan: #00d4ff;
+    --white: #f4f8ff;
+    --gray: #9aabc0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: var(--background);
+    color: var(--white);
+}
+
+/* NAVBAR */
+
+header {
+    background: rgba(7,17,31,.96);
+    border-bottom: 1px solid #18304c;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: Orbitron, sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #dce8f5;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.nav-button {
+    text-decoration: none;
+    color: white;
+    background: var(--blue);
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+    radial-gradient(circle at 75% 50%, #103a68 0%, transparent 35%),
+    linear-gradient(120deg,#07111f,#0a1d34);
+}
+
+.hero-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    padding: 80px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(35px,5vw,65px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 16px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: var(--cyan);
+    color: #07111f;
+    transform: translateY(-3px);
+}
+
+/* ILUSTRACIÓN DE RED */
+
+.network-graphic {
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.network-circle {
+    width: 280px;
+    height: 280px;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 0 50px #168cff35;
+}
+
+.network-circle::before {
+    content: "";
+    width: 190px;
+    height: 190px;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.center-router {
+    width: 100px;
+    height: 100px;
+    background: #123b67;
+    border: 2px solid var(--cyan);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 43px;
+    box-shadow: 0 0 35px #00d4ff55;
+    z-index: 2;
+}
+
+.node {
+    width: 55px;
+    height: 55px;
+    background: #102a49;
+    border: 2px solid var(--blue);
+    border-radius: 13px;
+    position: absolute;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    box-shadow: 0 0 20px #168cff44;
+}
+
+.node1 { top: -20px; }
+.node2 { right: -20px; }
+.node3 { bottom: -20px; }
+.node4 { left: -20px; }
+
+/* SERVICIOS */
+
+section {
+    scroll-margin-top: 90px;
+}
+
+.services {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--cyan);
+}
+
+.section-title p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--panel);
+    border: 1px solid #1a3857;
+    border-radius: 10px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px #008cff15;
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    background: #12365c;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.service-card h3 {
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.service-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* INFRAESTRUCTURA */
+
+.infrastructure {
+    background: #0b1a2b;
+    padding: 90px 20px;
+}
+
+.infrastructure-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.network-diagram {
+    background: #07111f;
+    border: 1px solid #1b3857;
+    padding: 35px 20px;
+    border-radius: 12px;
+    margin-top: 35px;
+}
+
+.network-top {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.network-device {
+    background: #102d4c;
+    border: 1px solid var(--cyan);
+    padding: 17px 25px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.connection {
+    width: 2px;
+    height: 35px;
+    background: var(--cyan);
+    margin: auto;
+}
+
+.network-branches {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    position: relative;
+}
+
+.network-branches .network-device {
+    min-height: 95px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+}
+
+.network-device small {
+    color: var(--gray);
+    font-weight: 400;
+}
+
+/* INFORMACIÓN */
+
+.about {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about h2 span {
+    color: var(--cyan);
+}
+
+.about p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-box {
+    background: linear-gradient(145deg,#103b67,#0d1b2d);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #245783;
+}
+
+.about-box h3 {
+    font-family: Orbitron, sans-serif;
+    color: var(--cyan);
+    margin-bottom: 25px;
+}
+
+.about-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #31516e;
+    font-size: 14px;
+}
+
+/* CONTACTO */
+
+.contact {
+    background: #0b1a2b;
+    padding: 85px 20px;
+}
+
+.contact-container {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-container h2 {
+    font-family: Orbitron, sans-serif;
+    margin-bottom: 15px;
+}
+
+.contact-container p {
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    display: grid;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #28435f;
+    background: #07111f;
+    color: white;
+    border-radius: 5px;
+    font-family: Inter, sans-serif;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 15px;
+    border: none;
+    background: var(--blue);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.contact-form button:hover {
+    background: var(--cyan);
+    color: #07111f;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050c15;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+footer strong {
+    font-family: Orbitron, sans-serif;
+    font-size: 23px;
+    color: white;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .hero-container,
+    .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero p {
+        margin: auto auto 25px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .network-branches {
+        grid-template-columns: 1fr;
+    }
+
+    .network-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .section-title h2 {
+        font-size: 24px;
+    }
+
+    .hero-container {
+        padding-top: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVEGACIÓN -->
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">
+            NET<span>CORE.</span>
+        </div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#infraestructura">Infraestructura</a>
+            <a href="#nosotros">Nosotros</a>
         </nav>
 
-        <div class="status-chip">
-          <span class="status-dot"></span>
-          <span>Turso libSQL</span>
-        </div>
-      </div>
-    </header>
+        <a href="#contacto" class="nav-button">
+            CONTACTAR
+        </a>
 
-    <main class="container">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    </div>
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-container">
+
         <div>
-          <h1 style="font-size: 2rem; font-weight: 800;">🌐 Inventario de Redes e Infraestructura</h1>
-          <p style="color: var(--text-muted);">
-            Módulo desarrollado por <strong>Esteban</strong> (Rama: <code>redes</code>). Almacenamiento en <code>records</code> con <code>JSONB</code>.
-          </p>
+
+            <div class="label">
+                SOLUCIONES EN TELECOMUNICACIONES
+            </div>
+
+            <h1>
+                CONECTAMOS<br>
+                <span>EL FUTURO.</span>
+            </h1>
+
+            <p>
+                Diseñamos, instalamos y administramos
+                infraestructuras de telecomunicaciones.
+                Creamos conexiones eficientes, seguras
+                y preparadas para las necesidades actuales.
+            </p>
+
+            <a href="#servicios" class="hero-button">
+                DESCUBRIR SERVICIOS →
+            </a>
+
         </div>
-        <button class="btn btn-primary" id="btn-nuevo" style="background: var(--color-redes); color: #083344;">
-          ➕ Nuevo Dispositivo
-        </button>
-      </div>
 
-      <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-        <input type="text" id="filtro-busqueda" class="form-control" style="max-width: 380px;" placeholder="🔍 Buscar por hostname, IP o tipo..." />
-        <button class="btn btn-secondary" id="btn-recargar">🔄 Recargar</button>
-      </div>
+        <div class="network-graphic">
 
-      <div class="data-table-wrapper">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Hostname</th>
-              <th>Tipo</th>
-              <th>Dirección IP</th>
-              <th>Dirección MAC</th>
-              <th>VLAN</th>
-              <th>Ubicación (Rack)</th>
-              <th>Estado</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-cuerpo">
-            <tr>
-              <td colspan="8" style="text-align: center; color: var(--text-dim); padding: 2rem;">Cargando dispositivos de red desde Turso...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+            <div class="network-circle">
 
-      <!-- Modal para Registrar Dispositivo -->
-      <dialog id="modal-nuevo">
-        <h2 style="margin-bottom: 1rem; font-size: 1.25rem;">🌐 Registrar Dispositivo de Red</h2>
-        <form id="form-nuevo">
-          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label" for="hostname">Hostname</label>
-              <input class="form-control" id="hostname" required placeholder="sw-core-edificio-a" />
+                <div class="center-router">📡</div>
+
+                <div class="node node1">🌐</div>
+                <div class="node node2">💻</div>
+                <div class="node node3">📶</div>
+                <div class="node node4">🖥️</div>
+
             </div>
-            <div class="form-group">
-              <label class="form-label" for="tipo">Tipo de Equipo</label>
-              <select class="form-control" id="tipo">
-                <option value="switch">Switch</option>
-                <option value="router">Router</option>
-                <option value="access-point">Access Point</option>
-                <option value="firewall">Firewall</option>
-                <option value="servidor">Servidor</option>
-              </select>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="services" id="servicios">
+
+    <div class="section-title">
+
+        <h2>NUESTROS <span>SERVICIOS</span></h2>
+
+        <p>
+            Soluciones tecnológicas para mantener
+            tu infraestructura conectada.
+        </p>
+
+    </div>
+
+    <div class="service-grid">
+
+        <article class="service-card">
+
+            <div class="service-icon">🌐</div>
+
+            <h3>Redes LAN y WAN</h3>
+
+            <p>
+                Diseño e implementación de redes locales
+                y redes de área amplia para conectar
+                diferentes dispositivos y ubicaciones.
+            </p>
+
+        </article>
+
+        <article class="service-card">
+
+            <div class="service-icon">🔌</div>
+
+            <h3>Cableado estructurado</h3>
+
+            <p>
+                Instalación y organización de cableado
+                de red, paneles de parcheo, racks y
+                puntos de conexión.
+            </p>
+
+        </article>
+
+        <article class="service-card">
+
+            <div class="service-icon">📡</div>
+
+            <h3>Redes inalámbricas</h3>
+
+            <p>
+                Configuración de redes Wi-Fi,
+                puntos de acceso y cobertura
+                inalámbrica para empresas.
+            </p>
+
+        </article>
+
+        <article class="service-card">
+
+            <div class="service-icon">💡</div>
+
+            <h3>Fibra óptica</h3>
+
+            <p>
+                Soluciones de conectividad mediante
+                fibra óptica para transmitir información
+                a grandes velocidades.
+            </p>
+
+        </article>
+
+        <article class="service-card">
+
+            <div class="service-icon">🛡️</div>
+
+            <h3>Seguridad de redes</h3>
+
+            <p>
+                Configuración de firewalls,
+                control de acceso y medidas
+                para proteger la infraestructura.
+            </p>
+
+        </article>
+
+        <article class="service-card">
+
+            <div class="service-icon">⚙️</div>
+
+            <h3>Administración de redes</h3>
+
+            <p>
+                Configuración de routers, switches,
+                monitoreo y mantenimiento
+                de equipos de comunicación.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- INFRAESTRUCTURA -->
+
+<section class="infrastructure" id="infraestructura">
+
+    <div class="infrastructure-container">
+
+        <div class="section-title">
+
+            <h2>INFRAESTRUCTURA <span>DE RED</span></h2>
+
+            <p>
+                Una representación básica de cómo
+                se conectan los dispositivos en una red.
+            </p>
+
+        </div>
+
+        <div class="network-diagram">
+
+            <div class="network-top">
+
+                <div class="network-device">
+                    🌐 INTERNET
+                    <small>Conexión externa</small>
+                </div>
+
             </div>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label" for="ip">Dirección IPv4</label>
-              <input class="form-control" id="ip" required placeholder="192.168.10.1" />
+
+            <div class="connection"></div>
+
+            <div class="network-top">
+
+                <div class="network-device">
+                    🔥 ROUTER / FIREWALL
+                    <small>Administración del tráfico</small>
+                </div>
+
             </div>
-            <div class="form-group">
-              <label class="form-label" for="mac">Dirección MAC</label>
-              <input class="form-control" id="mac" required placeholder="AA:BB:CC:DD:EE:01" />
+
+            <div class="connection"></div>
+
+            <div class="network-top">
+
+                <div class="network-device">
+                    🔀 SWITCH PRINCIPAL
+                    <small>Distribución de conexiones</small>
+                </div>
+
             </div>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label" for="vlan">VLAN ID</label>
-              <input class="form-control" id="vlan" type="number" value="10" required />
+
+            <div class="connection"></div>
+
+            <div class="network-branches">
+
+                <div class="network-device">
+                    📡 PUNTO DE ACCESO
+                    <small>Conexión inalámbrica</small>
+                </div>
+
+                <div class="network-device">
+                    🖥️ COMPUTADORAS
+                    <small>Dispositivos finales</small>
+                </div>
+
+                <div class="network-device">
+                    🗄️ SERVIDOR
+                    <small>Servicios y almacenamiento</small>
+                </div>
+
             </div>
-            <div class="form-group">
-              <label class="form-label" for="ubicacion">Ubicación (Edificio / Rack)</label>
-              <input class="form-control" id="ubicacion" value="Edificio A - Rack R-01" required />
-            </div>
-          </div>
-          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
-            <button class="btn btn-secondary" type="button" id="btn-cerrar-modal">Cancelar</button>
-            <button class="btn btn-primary" type="submit" style="background: var(--color-redes); color: #083344;">Guardar en Turso</button>
-          </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NOSOTROS -->
+
+<section class="about" id="nosotros">
+
+    <div>
+
+        <div class="label">SOBRE NETCORE</div>
+
+        <h2>
+            TECNOLOGÍA QUE<br>
+            <span>ACERCA PERSONAS.</span>
+        </h2>
+
+        <p>
+            NETCORE es una propuesta de empresa
+            enfocada en el desarrollo de soluciones
+            de telecomunicaciones y conectividad.
+        </p>
+
+        <p>
+            Nuestro objetivo es ofrecer servicios
+            de infraestructura de red que permitan
+            mejorar la comunicación, el intercambio
+            de información y el funcionamiento
+            de los sistemas tecnológicos.
+        </p>
+
+    </div>
+
+    <div class="about-box">
+
+        <h3>ÁREAS DE ESPECIALIZACIÓN</h3>
+
+        <div class="about-item">
+            ✓ Diseño de infraestructura de red
+        </div>
+
+        <div class="about-item">
+            ✓ Instalación de equipos de comunicación
+        </div>
+
+        <div class="about-item">
+            ✓ Conectividad y fibra óptica
+        </div>
+
+        <div class="about-item">
+            ✓ Administración de redes
+        </div>
+
+        <div class="about-item">
+            ✓ Seguridad informática
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contact" id="contacto">
+
+    <div class="contact-container">
+
+        <h2>HABLEMOS DE TU PROYECTO</h2>
+
+        <p>
+            Cuéntanos qué necesitas para tu
+            infraestructura de telecomunicaciones.
+        </p>
+
+        <form class="contact-form" id="contactForm">
+
+            <input
+                type="text"
+                placeholder="Nombre completo"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Correo electrónico"
+                required
+            >
+
+            <input
+                type="text"
+                placeholder="Tipo de servicio"
+                required
+            >
+
+            <textarea
+                placeholder="Describe tu proyecto..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                ENVIAR SOLICITUD
+            </button>
+
         </form>
-      </dialog>
 
-      <!-- Modal Visor JSON -->
-      <dialog id="modal-json">
-        <h2 style="margin-bottom: 0.75rem; font-size: 1.15rem;">📄 Contenido JSONB de Redes</h2>
-        <pre class="json-view" id="json-preview"></pre>
-        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
-          <button class="btn btn-secondary" id="btn-cerrar-json">Cerrar</button>
-        </div>
-      </dialog>
-    </main>
+    </div>
 
-    <footer class="site-footer">
-      <p>Sistema de Registro 2026 · Módulo Redes (Esteban)</p>
-    </footer>
+</section>
 
-    <script>
-      let registros = [];
-      const tbody = document.getElementById("tabla-cuerpo");
-      const modalNuevo = document.getElementById("modal-nuevo");
-      const modalJson = document.getElementById("modal-json");
-      const jsonPreview = document.getElementById("json-preview");
+<!-- FOOTER -->
 
-      async function cargarRegistros() {
-        try {
-          const res = await fetch("/api/redes");
-          const data = await res.json();
-          registros = data.datos || [];
-          renderizar();
-        } catch {
-          tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #ef4444; padding: 2rem;">Error al cargar datos desde Turso</td></tr>`;
-        }
-      }
+<footer>
 
-      function renderizar() {
-        const q = document.getElementById("filtro-busqueda").value.toLowerCase();
-        const filtrados = registros.filter(r => {
-          const c = r.content || {};
-          return (c.hostname || "").toLowerCase().includes(q) ||
-                 (c.ip || "").toLowerCase().includes(q) ||
-                 (c.tipo || "").toLowerCase().includes(q);
-        });
+    <strong>NETCORE<span>.</span></strong>
 
-        if (filtrados.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-dim); padding: 2rem;">No hay dispositivos de red registrados en Turso. ¡Registra el primero!</td></tr>`;
-          return;
-        }
+    <p>
+        Soluciones en telecomunicaciones y redes.
+    </p>
 
-        tbody.innerHTML = filtrados.map(r => {
-          const c = r.content || {};
-          return `
-            <tr>
-              <td><strong>${c.hostname || "—"}</strong></td>
-              <td><span style="padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(6,182,212,0.2); color: #67e8f9; font-size: 0.8rem; font-weight: 600;">${c.tipo || "switch"}</span></td>
-              <td><code style="color: #38bdf8;">${c.ip || "—"}</code></td>
-              <td><small style="color: var(--text-dim);">${c.mac || "—"}</small></td>
-              <td>VLAN ${c.vlan || "1"}</td>
-              <td>${c.ubicacion || "Rack General"}</td>
-              <td><span style="color: #10b981;">Online</span></td>
-              <td>
-                <button class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="verJson('${r.id}')">JSON</button>
-                <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="eliminar('${r.id}')">Eliminar</button>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      }
+    <br>
 
-      window.verJson = (id) => {
-        const reg = registros.find(r => r.id === id);
-        if (reg) {
-          jsonPreview.textContent = JSON.stringify(reg, null, 2);
-          modalJson.showModal();
-        }
-      };
+    <p>
+        © 2026 NETCORE. Sitio de demostración.
+    </p>
 
-      window.eliminar = async (id) => {
-        if (!confirm("¿Seguro que deseas eliminar este dispositivo de red?")) return;
-        try {
-          await fetch(`/api/redes/${id}`, { method: "DELETE" });
-          cargarRegistros();
-        } catch {
-          alert("Error al eliminar");
-        }
-      };
+</footer>
 
-      document.getElementById("btn-nuevo").onclick = () => modalNuevo.showModal();
-      document.getElementById("btn-cerrar-modal").onclick = () => modalNuevo.close();
-      document.getElementById("btn-cerrar-json").onclick = () => modalJson.close();
-      document.getElementById("btn-recargar").onclick = cargarRegistros;
-      document.getElementById("filtro-busqueda").oninput = renderizar;
+<script>
 
-      document.getElementById("form-nuevo").onsubmit = async (e) => {
-        e.preventDefault();
-        const payload = {
-          hostname: document.getElementById("hostname").value.trim(),
-          tipo: document.getElementById("tipo").value,
-          ip: document.getElementById("ip").value.trim(),
-          mac: document.getElementById("mac").value.trim().toUpperCase(),
-          vlan: Number(document.getElementById("vlan").value),
-          ubicacion: document.getElementById("ubicacion").value.trim(),
-          activo: true,
-          etiquetas: ["produccion"]
-        };
+// FORMULARIO DE CONTACTO
 
-        try {
-          const res = await fetch("/api/redes", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (data.ok) {
-            modalNuevo.close();
-            document.getElementById("form-nuevo").reset();
-            cargarRegistros();
-          } else {
-            alert(data.error || "Error al registrar");
-          }
-        } catch {
-          alert("Error de conexión");
-        }
-      };
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
 
-      cargarRegistros();
-    </script>
-  </body>
+    event.preventDefault();
+
+    alert(
+        "¡Gracias por contactar a NETCORE!\n\n" +
+        "Tu formulario fue validado correctamente. " +
+        "Esta demostración todavía no envía los datos a un servidor."
+    );
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
 </html>
