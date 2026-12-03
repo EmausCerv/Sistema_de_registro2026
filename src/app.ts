@@ -266,6 +266,10 @@ export function crearApp({
     res.sendFile(path.join(PUBLIC_DIR, "comics.html"));
   });
 
+  app.get("/comics/tienda", (_req, res) => {
+    res.sendFile(path.join(PUBLIC_DIR, "comics-tienda.html"));
+  });
+
   // Manejo de 404 para la API
   app.use("/api", (_req, res) => {
     res.status(404).json({ ok: false, error: "Ruta de API no encontrada." });

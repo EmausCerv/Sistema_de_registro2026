@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comic Zone | Tienda de cómics</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+    --negro: #171717;
+    --amarillo: #ffd52a;
+    --rojo: #ef3d35;
+    --azul: #2457d6;
+    --fondo: #fff9e9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--negro);
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* NAVEGACIÓN */
+
+header {
+    background: var(--amarillo);
+    border-bottom: 4px solid var(--negro);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.nav {
+    max-width: 1180px;
+    margin: auto;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font: 42px Bangers, cursive;
+    text-shadow: 3px 3px white, 4px 4px black;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--negro);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.cart {
+    border: 3px solid var(--negro);
+    background: white;
+    padding: 9px 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 black;
+}
+
+/* PORTADA */
+
+.hero {
+    background: var(--rojo);
+    border-bottom: 4px solid var(--negro);
+}
+
+.hero-inner {
+    max-width: 1180px;
+    margin: auto;
+    padding: 65px 22px 72px;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.kicker {
+    display: inline-block;
+    background: var(--amarillo);
+    border: 3px solid black;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    transform: rotate(-2deg);
+}
+
+h1 {
+    font: clamp(58px, 8vw, 100px)/.88 Bangers, cursive;
+    margin: 20px 0;
+    color: white;
+    text-shadow: 4px 4px black;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 500px;
+    font-weight: 600;
+}
+
+.primary {
+    display: inline-block;
+    background: var(--amarillo);
+    border: 3px solid black;
+    padding: 13px 20px;
+    margin-top: 12px;
+    color: black;
+    text-decoration: none;
+    font-weight: 900;
+    box-shadow: 5px 5px black;
+}
+
+.primary:hover {
+    transform: translate(-2px, -2px);
+}
+
+.burst {
+    width: 330px;
+    aspect-ratio: 1;
+    margin: auto;
+    background: var(--amarillo);
+    border: 4px solid black;
+    clip-path: polygon(
+        50% 0%,61% 22%,84% 7%,79% 33%,
+        100% 42%,79% 56%,95% 80%,67% 75%,
+        55% 100%,42% 77%,15% 91%,23% 64%,
+        0 50%,23% 38%,10% 13%,39% 24%
+    );
+    display: grid;
+    place-items: center;
+    transform: rotate(7deg);
+}
+
+.burst span {
+    font: 64px Bangers, cursive;
+    text-align: center;
+    line-height: .95;
+    transform: rotate(-7deg);
+}
+
+/* CATÁLOGO */
+
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 48px 22px;
+}
+
+h2 {
+    font: 48px Bangers, cursive;
+    margin: 0;
+}
+
+.section-head {
+    margin-bottom: 24px;
+}
+
+.section-head p {
+    color: #555;
+    font-size: 14px;
+}
+
+.tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+input, select {
+    border: 3px solid black;
+    padding: 12px 14px;
+    background: white;
+    font: 600 14px Inter;
+    min-width: 190px;
+}
+
+/* PRODUCTOS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 3px solid black;
+    box-shadow: 5px 5px black;
+    transition: .18s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 8px 10px black;
+}
+
+.cover {
+    height: 245px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--cover);
+    border-bottom: 3px solid black;
+}
+
+.cover:before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 3px solid rgba(0,0,0,.35);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        rgba(255,255,255,.75),
+        transparent 35%
+    );
+}
+
+.cover strong {
+    font: 42px Bangers, cursive;
+    color: white;
+    text-align: center;
+    line-height: .95;
+    max-width: 85%;
+    z-index: 1;
+    text-shadow: 3px 3px black;
+    transform: rotate(-5deg);
+}
+
+.tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--amarillo);
+    border: 2px solid black;
+    padding: 5px 8px;
+    font-size: 10px;
+    font-weight: 900;
+    z-index: 2;
+}
+
+.card-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.muted {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    gap: 8px;
+}
+
+.price {
+    font-weight: 900;
+    font-size: 17px;
+}
+
+.add {
+    background: var(--azul);
+    color: white;
+    border: 2px solid black;
+    padding: 9px 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.add:hover {
+    background: #163da8;
+}
+
+/* PROMOCIÓN */
+
+.promo {
+    margin: 65px 0 20px;
+    background: var(--azul);
+    color: white;
+    border: 4px solid black;
+    box-shadow: 8px 8px black;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.promo p {
+    line-height: 1.5;
+    max-width: 550px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: var(--negro);
+    color: white;
+    padding: 30px 22px;
+    text-align: center;
+    font-size: 12px;
+}
+
+footer strong {
+    font: 30px Bangers, cursive;
+    color: var(--amarillo);
+}
+
+/* NOTIFICACIÓN */
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: black;
+    color: white;
+    padding: 13px 18px;
+    border: 2px solid var(--amarillo);
+    opacity: 0;
+    transition: .2s;
+    z-index: 10;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .burst {
+        width: 230px;
+    }
+
+    .promo {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(max-width:560px) {
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .grid {
+        gap: 12px;
+    }
+
+    .cover {
+        height: 180px;
+    }
+
+    .cover strong {
+        font-size: 32px;
+    }
+
+    .card-body {
+        padding: 10px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 14px;
+    }
+
+    .add {
+        font-size: 11px;
+        padding: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+
+        <div class="logo">COMIC ZONE!</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Cómics</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="/comics">Administrar</a>
+        </nav>
+
+        <button class="cart" onclick="showCart()">
+            🛒 Carrito (<span id="count">0</span>)
+        </button>
+
+    </div>
+</header>
+
+<section class="hero" id="inicio">
+
+    <div class="hero-inner">
+
+        <div>
+            <span class="kicker">
+                ¡EL UNIVERSO ESTÁ EN TUS MANOS!
+            </span>
+
+            <h1>ENTRA AL<br>MUNDO CÓMIC</h1>
+
+            <p>
+                Encuentra historias increíbles, héroes legendarios
+                y aventuras que merecen un lugar en tu colección.
+                ¡Tu próxima lectura empieza aquí!
+            </p>
+
+            <a class="primary" href="#catalogo">
+                EXPLORAR CATÁLOGO →
+            </a>
+        </div>
+
+        <div class="burst">
+            <span>POW!<br>BOOM!<br>WOW!</span>
+        </div>
+
+    </div>
+
+</section>
+
+<main>
+
+<section id="catalogo">
+
+    <div class="section-head">
+        <h2>EL RINCÓN DEL COLECCIONISTA</h2>
+        <p>Explora algunos de nuestros títulos destacados.</p>
+    </div>
+
+    <div class="tools">
+
+        <input
+            id="search"
+            type="search"
+            placeholder="Buscar un cómic..."
+            oninput="filterComics()"
+        >
+
+        <select id="category" onchange="filterComics()">
+            <option value="todos">Todas las categorías</option>
+            <option>Superhéroes</option>
+            <option>Manga</option>
+            <option>Fantasía</option>
+            <option>Ciencia ficción</option>
+        </select>
+
+    </div>
+
+    <div class="grid" id="comicGrid">
+
+        <!-- PRODUCTO 1 -->
+
+        <article class="card"
+        data-name="el guardián nocturno"
+        data-category="Superhéroes">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#151b3c,#5367b8,#f3a23a)">
+
+                <span class="tag">MÁS VENDIDO</span>
+                <strong>EL GUARDIÁN<br>NOCTURNO</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>El Guardián Nocturno #1</h3>
+                <p class="muted">Superhéroes · Edición especial</p>
+
+                <div class="card-bottom">
+                    <span class="price">$189 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('El Guardián Nocturno #1',189)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PRODUCTO 2 -->
+
+        <article class="card"
+        data-name="samurai del mañana"
+        data-category="Manga">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#a51f35,#f28a48,#f7d56b)">
+
+                <span class="tag">NOVEDAD</span>
+                <strong>SAMURÁI<br>DEL MAÑANA</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>Samurái del Mañana Vol. 1</h3>
+                <p class="muted">Manga · Acción</p>
+
+                <div class="card-bottom">
+                    <span class="price">$159 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('Samurái del Mañana Vol. 1',159)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PRODUCTO 3 -->
+
+        <article class="card"
+        data-name="reino de ceniza"
+        data-category="Fantasía">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#172e27,#3e956e,#d7bc69)">
+
+                <strong>REINO<br>DE CENIZA</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>Reino de Ceniza</h3>
+                <p class="muted">Fantasía · Aventura</p>
+
+                <div class="card-bottom">
+                    <span class="price">$210 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('Reino de Ceniza',210)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PRODUCTO 4 -->
+
+        <article class="card"
+        data-name="orbita cero"
+        data-category="Ciencia ficción">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#111b40,#3b64aa,#c24d8b)">
+
+                <span class="tag">RECOMENDADO</span>
+                <strong>ÓRBITA<br>CERO</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>Órbita Cero #1</h3>
+                <p class="muted">Ciencia ficción · Misterio</p>
+
+                <div class="card-bottom">
+                    <span class="price">$175 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('Órbita Cero #1',175)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PRODUCTO 5 -->
+
+        <article class="card"
+        data-name="la liga extraordinaria"
+        data-category="Superhéroes">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#54236f,#bb4a8c,#f1ad55)">
+
+                <strong>LA LIGA<br>EXTRAORDINARIA</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>La Liga Extraordinaria</h3>
+                <p class="muted">Superhéroes · Equipo</p>
+
+                <div class="card-bottom">
+                    <span class="price">$199 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('La Liga Extraordinaria',199)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PRODUCTO 6 -->
+
+        <article class="card"
+        data-name="neon tokio"
+        data-category="Manga">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#101827,#176b83,#e94f83)">
+
+                <strong>NEÓN<br>TOKIO</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>Neón Tokio Vol. 1</h3>
+                <p class="muted">Manga · Cyberpunk</p>
+
+                <div class="card-bottom">
+                    <span class="price">$149 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('Neón Tokio Vol. 1',149)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PRODUCTO 7 -->
+
+        <article class="card"
+        data-name="bosque de los secretos"
+        data-category="Fantasía">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#183b32,#57966a,#d9c18b)">
+
+                <strong>BOSQUE DE<br>SECRETOS</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>El Bosque de los Secretos</h3>
+                <p class="muted">Fantasía · Misterio</p>
+
+                <div class="card-bottom">
+                    <span class="price">$180 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('El Bosque de los Secretos',180)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- PRODUCTO 8 -->
+
+        <article class="card"
+        data-name="ultima señal"
+        data-category="Ciencia ficción">
+
+            <div class="cover"
+            style="--cover:linear-gradient(145deg,#29213d,#6d5b9d,#e1a35d)">
+
+                <strong>ÚLTIMA<br>SEÑAL</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>Última Señal #1</h3>
+                <p class="muted">Ciencia ficción · Suspenso</p>
+
+                <div class="card-bottom">
+                    <span class="price">$169 MXN</span>
+
+                    <button class="add"
+                    onclick="addCart('Última Señal #1',169)">
+                        AGREGAR +
+                    </button>
+                </div>
+
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="promo" id="ofertas">
+
+    <div>
+        <h2>¡TU PRÓXIMA AVENTURA TE ESPERA!</h2>
+
+        <p>
+            Arma tu colección, descubre nuevos mundos
+            y encuentra ese cómic que llevas tiempo buscando.
+        </p>
+    </div>
+
+    <a class="primary" href="#catalogo">
+        VER CÓMICS
+    </a>
+
+</section>
+
+</main>
+
+<footer>
+
+    <strong>COMIC ZONE!</strong>
+
+    <p>Una tienda hecha para quienes viven grandes historias.</p>
+
+    <span>© 2026 Comic Zone. Sitio de demostración.</span>
+
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// CARRITO DE COMPRAS
+
+let cart = [];
+let count = 0;
+
+function addCart(name, price) {
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    count++;
+
+    document.getElementById("count").textContent = count;
+
+    toast(name + " se agregó al carrito");
+}
+
+// MOSTRAR CARRITO
+
+function showCart() {
+
+    if (cart.length === 0) {
+        toast("Tu carrito está vacío por ahora.");
+        return;
+    }
+
+    let total = cart.reduce(
+        (sum, product) => sum + product.price,
+        0
+    );
+
+    alert(
+        "TU CARRITO\n\n" +
+        cart.map(product =>
+            "• " + product.name +
+            " — $" + product.price + " MXN"
+        ).join("\n") +
+        "\n\nTotal: $" + total + " MXN" +
+        "\n\nDemo: todavía no se procesan pagos."
+    );
+}
+
+// NOTIFICACIONES
+
+function toast(message) {
+
+    let element = document.getElementById("toast");
+
+    element.textContent = message;
+
+    element.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        element.classList.remove("show");
+    }, 2300);
+}
+
+// BUSCADOR Y FILTROS
+
+function filterComics() {
+
+    let search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    let category = document
+        .getElementById("category")
+        .value;
+
+    document.querySelectorAll(".card").forEach(card => {
+
+        let matches =
+            card.dataset.name.includes(search) ||
+            card.innerText.toLowerCase().includes(search);
+
+        let categoryMatches =
+            category === "todos" ||
+            card.dataset.category === category;
+
+        card.style.display =
+            matches && categoryMatches ? "flex" : "none";
+
+    });
+}
+
+</script>
+
+</body>
+</html>
